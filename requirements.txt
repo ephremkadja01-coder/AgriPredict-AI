@@ -1,5 +1,7 @@
 joblib>=1.2,<2
 pandas>=2.0,<3
 scikit-learn==1.7.2
-streamlit>=1.35,<2
 huggingface_hub>=0.29,<2
+Django>=5.2.8,<5.3
+gunicorn>=23,<24
+whitenoise>=6.9,<7

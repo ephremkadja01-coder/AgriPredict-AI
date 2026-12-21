@@ -1,0 +1,236 @@
+{
+  "version_schema": 2,
+  "estimateur": "RandomForestRegressor",
+  "version_scikit_learn": "1.7.2",
+  "variables": [
+    "Year",
+    "Precip_Moyenne_Region",
+    "Temp_Moyenne_Annuelle_POWER",
+    "Rayonnement_Solaire_Moyen",
+    "GWETTOP",
+    "T2M_MAX",
+    "T2M_MIN",
+    "WS2M",
+    "PS",
+    "Area_Code",
+    "Item_Code"
+  ],
+  "cible": "Value",
+  "nombre_arbres": 200,
+  "graine_aleatoire": 42,
+  "minimum_observations_par_culture": 20,
+  "modeles": [
+    {
+      "Item_Code": 2,
+      "observations_entrainement": 20
+    },
+    {
+      "Item_Code": 3,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 4,
+      "observations_entrainement": 20
+    },
+    {
+      "Item_Code": 8,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 10,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 13,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 15,
+      "observations_entrainement": 25
+    },
+    {
+      "Item_Code": 16,
+      "observations_entrainement": 25
+    },
+    {
+      "Item_Code": 17,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 18,
+      "observations_entrainement": 20
+    },
+    {
+      "Item_Code": 19,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 20,
+      "observations_entrainement": 25
+    },
+    {
+      "Item_Code": 21,
+      "observations_entrainement": 25
+    },
+    {
+      "Item_Code": 25,
+      "observations_entrainement": 20
+    },
+    {
+      "Item_Code": 26,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 27,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 28,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 32,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 33,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 38,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 39,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 41,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 45,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 46,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 47,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 48,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 49,
+      "observations_entrainement": 20
+    },
+    {
+      "Item_Code": 51,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 52,
+      "observations_entrainement": 25
+    },
+    {
+      "Item_Code": 54,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 55,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 57,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 59,
+      "observations_entrainement": 20
+    },
+    {
+      "Item_Code": 60,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 63,
+      "observations_entrainement": 20
+    },
+    {
+      "Item_Code": 65,
+      "observations_entrainement": 25
+    },
+    {
+      "Item_Code": 68,
+      "observations_entrainement": 20
+    },
+    {
+      "Item_Code": 69,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 71,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 72,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 73,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 74,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 75,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 76,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 78,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 80,
+      "observations_entrainement": 35
+    },
+    {
+      "Item_Code": 81,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 83,
+      "observations_entrainement": 25
+    },
+    {
+      "Item_Code": 85,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 86,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 87,
+      "observations_entrainement": 30
+    },
+    {
+      "Item_Code": 88,
+      "observations_entrainement": 40
+    },
+    {
+      "Item_Code": 92,
+      "observations_entrainement": 40
+    }
+  ]
+}
