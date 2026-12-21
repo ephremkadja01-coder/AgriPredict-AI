@@ -18,7 +18,7 @@ FEATURES = [
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
-    parser.add_argument("--models-dir", type=Path, default=ROOT / "models/modeles_cultures")
+    parser.add_argument("--models-dir", type=Path, default=ROOT / "models/modeles_cultures_v2")
     parser.add_argument("--output", type=Path, default=ROOT / "reports/evaluation_modeles.csv")
     args = parser.parse_args()
     x = pd.read_csv(args.data_dir / "X_test.csv")

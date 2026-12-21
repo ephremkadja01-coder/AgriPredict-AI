@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}AgriPredict — {{ culture }} au {{ country }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">TABLEAU DE BORD AGRICOLE</p>
+    <h1>Préparez votre prochaine saison.</h1>
+    <p class="hero-copy">Suivez les récoltes, ajoutez vos propres résultats et obtenez un repère pour votre production.</p>
+  </div>
+  <div class="hero-icon" aria-hidden="true">🌾</div>
+</section>
+
+<section class="selection-card" aria-label="Choisir une culture et un pays">
+  <form method="get" class="selection-form">
+    <label class="field"><span>Culture</span>
+      <select name="culture">
+        {% for option in cultures %}<option value="{{ option }}" {% if option == culture %}selected{% endif %}>{{ option }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="field"><span>Pays</span>
+      <select name="country">
+        {% for option in countries %}<option value="{{ option }}" {% if option == country %}selected{% endif %}>{{ option }}</option>{% endfor %}
+      </select>
+    </label>
+    <button class="button button-primary" type="submit">Afficher mes résultats</button>
+  </form>
+  <p class="selection-caption">{{ culture }} <span>·</span> {{ country }}</p>
+</section>
+
+<section class="metrics-grid" aria-label="Résumé des rendements">
+  <article class="metric-card metric-featured"><span class="metric-label">Dernier rendement observé</span><strong>{{ latest.Value|floatformat:1 }} {{ unit }}</strong><span class="metric-note">{{ end_year }}</span></article>
+  <article class="metric-card"><span class="metric-label">Historique disponible</span><strong>{{ start_year }}–{{ end_year }}</strong><span class="metric-note">{{ history|length }} observations</span></article>
+  <article class="metric-card"><span class="metric-label">Écart depuis la première année</span><strong>{{ variation|floatformat:1 }} {{ unit }}</strong><span class="metric-note">évolution observée</span></article>
+</section>
+
+<div class="content-grid">
+  <section class="panel history-panel">
+    <div class="panel-heading"><div><p class="eyebrow">VOS REPÈRES</p><h2>Évolution des rendements</h2></div><span class="unit-pill">{{ unit }}</span></div>
+    <div class="chart-legend"><span><i class="legend-dot official"></i>Repère du pays</span>{% if personal_rows %}<span><i class="legend-dot personal"></i>Votre exploitation</span>{% endif %}</div>
+    <div class="bar-chart" role="img" aria-label="Rendements par année pour {{ culture }} au {{ country }}">
+      {% for row in chart_rows %}
+        <div class="bar-column">
+          <div class="bar-track">
+            {% if row.has_official %}<div class="bar bar-official" style="height:{{ row.official_height }}%" title="Repère {{ row.year }} : {{ row.official|floatformat:1 }} {{ unit }}"></div>{% endif %}
+            {% if row.has_personal %}<div class="bar bar-personal" style="height:{{ row.personal_height }}%" title="Votre rendement {{ row.year }} : {{ row.personal|floatformat:1 }} {{ unit }}"></div>{% endif %}
+          </div>
+          <span class="bar-year">{{ row.year }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <h3 class="subheading">Dernières récoltes observées</h3>
+    <div class="table-wrap"><table><thead><tr><th>Année</th><th>Rendement</th></tr></thead><tbody>{% for row in recent_rows %}<tr><td>{{ row.year }}</td><td>{{ row.formatted }}</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+
+  <section class="panel estimate-panel" id="estimation">
+    <p class="eyebrow">PROCHAINE SAISON</p>
+    <h2>Votre estimation</h2>
+    <p class="panel-copy">Le scénario utilise les conditions climatiques de {{ end_year }}. Indiquez votre surface et votre priorité pour obtenir un conseil adapté.</p>
+    <form method="post" class="estimate-form">
+      {% csrf_token %}<input type="hidden" name="action" value="estimate">
+      {% for field in estimate_form %}
+        <label class="field"><span>{{ field.label }}</span>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
+      {% endfor %}
+      <button class="button button-primary button-wide" type="submit">Calculer mon estimation</button>
+    </form>
+    {% if estimate_form.errors %}<p class="field-error">Corrigez les informations indiquées pour relancer le calcul.</p>{% endif %}
+    <div class="estimate-result">
+      <span class="metric-label">Rendement estimé pour {{ end_year|add:1 }}</span>
+      <strong>{{ estimate|floatformat:1 }} {{ unit }}</strong>
+      <span class="metric-note">{{ estimate_method }}</span>
+      {% if has_production %}<div class="production-result"><span>Production sur {{ area_hectares }} ha</span><strong>{{ production|floatformat:1 }} {{ production_unit }}</strong></div>{% endif %}
+    </div>
+    <div class="advice-card"><span class="advice-icon">✦</span><div><h3>Conseil pour votre priorité</h3><p>{{ advice }}</p></div></div>
+    {% if comparison %}<p class="comparison-note">{{ comparison }}</p>{% endif %}
+    <div class="source-links"><a href="https://www.fao.org/4/i3084e/i3084e06.pdf" target="_blank" rel="noopener">Conseils FAO sur pluie et saison ↗</a><a href="https://www.fao.org/pest-and-pesticide-management/integrated-pest-management/fao-s-work-on-integrated-pest-management/en" target="_blank" rel="noopener">Lutte intégrée contre les ravageurs ↗</a></div>
+  </section>
+</div>
+
+<div class="bottom-grid">
+  <section class="panel observation-panel" id="mes-rendements">
+    <p class="eyebrow">VOTRE EXPLOITATION</p><h2>Ajouter un rendement observé</h2>
+    <p class="panel-copy">Votre valeur s’ajoute à la courbe et se compare au repère du pays.</p>
+    <form method="post" class="observation-form">
+      {% csrf_token %}<input type="hidden" name="action" value="observation">
+      {% for field in observation_form %}<label class="field"><span>{{ field.label }}{% if field.name == "yield_value" %} ({{ unit }}){% endif %}</span>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>{% endfor %}
+      <button class="button button-secondary" type="submit">Ajouter à ma courbe</button>
+    </form>
+    {% if personal_rows %}<div class="personal-list"><h3 class="subheading">Mes rendements saisis</h3>{% for row in personal_rows %}<div><span>{{ row.year }}</span><strong>{{ row.formatted }}</strong></div>{% endfor %}</div>{% endif %}
+  </section>
+  <section class="panel climate-panel">
+    <p class="eyebrow">DERNIÈRE ANNÉE DISPONIBLE · {{ end_year }}</p><h2>Conditions observées</h2>
+    <div class="climate-grid">{% for item in climate %}<div><span>{{ item.label }}</span><strong>{{ item.value }}</strong></div>{% endfor %}</div>
+  </section>
+</div>
+
+<section class="panel batch-panel" id="analyse-csv">
+  <div class="panel-heading"><div><p class="eyebrow">OUTIL CONSEILLER</p><h2>Analyser plusieurs lignes</h2><p class="panel-copy">Importez un CSV avec les variables du modèle et téléchargez les rendements estimés.</p></div><a class="button button-secondary" href="{% url 'download_csv_template' %}">Télécharger le modèle CSV</a></div>
+  <form method="post" enctype="multipart/form-data" class="batch-form">
+    {% csrf_token %}<input type="hidden" name="action" value="batch">
+    <label class="file-field"><span>Fichier CSV des observations</span><input type="file" name="batch_file" accept=".csv,text/csv" required></label>
+    <button class="button button-primary" type="submit">Calculer les rendements</button>
+  </form>
+  <p class="batch-hint">Le fichier de résultat indique la méthode employée pour chaque ligne. Les codes inconnus restent signalés dans le CSV.</p>
+</section>
+{% endblock %}

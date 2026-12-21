@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f1">
+  <title>{% block title %}AgriPredict{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AgriPredict, accueil"><span class="brand-mark">A</span><span>AgriPredict</span></a>
+    <span class="topbar-note">Repères de récolte · conseils pour la saison</span>
+  </header>
+  <main class="page-shell">
+    {% if messages %}
+      <div class="messages" aria-live="polite">
+        {% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">AgriPredict <span>·</span> données historiques agricoles et estimation par culture</footer>
+</body>
+</html>
