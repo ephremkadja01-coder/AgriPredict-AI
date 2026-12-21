@@ -12,6 +12,8 @@ pinned: false
 
 AgriPredict est une application web Django qui aide les agriculteurs et les conseillers à suivre les rendements, estimer une prochaine récolte et choisir un conseil pratique pour la saison.
 
+Le dépôt contient également une interface Streamlit simplifiée, déployable gratuitement sur [Streamlit Community Cloud](https://share.streamlit.io/). Elle se trouve dans `streamlit_space/app.py`.
+
 ## Démarrage local
 
 Python 3.12 ou plus récent est requis.
@@ -100,6 +102,16 @@ python scripts/publier_space.py --repo-id Ephrem-dev01/agripredict
 ```
 
 Le script crée un Space public, crée le secret `DJANGO_SECRET_KEY` s’il n’existe pas, puis envoie les fichiers du projet. Hugging Face construit et démarre ensuite le conteneur Django/Gunicorn.
+
+## Déploiement gratuit de Streamlit
+
+La version Streamlit peut être publiée depuis le dépôt GitHub sans abonnement Hugging Face :
+
+1. Ouvrir [Streamlit Community Cloud](https://share.streamlit.io/) et se connecter avec le compte GitHub qui a accès au dépôt.
+2. Choisir **Create app**, puis le dépôt `ephremkadja01-coder/AgriPredict-AI` et la branche `main`.
+3. Indiquer `streamlit_space/app.py` comme fichier principal, puis lancer le déploiement.
+
+Community Cloud installe les dépendances de `streamlit_space/requirements.txt`. Les données et modèles sont déjà dans le dépôt. Les modifications poussées sur `main` sont ensuite déployées automatiquement. Les instructions détaillées sont dans [`streamlit_space/README.md`](streamlit_space/README.md).
 
 ## Dépendances principales
 
