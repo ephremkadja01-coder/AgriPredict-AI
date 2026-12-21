@@ -12,7 +12,7 @@ pinned: false
 
 AgriPredict est une application web Django qui aide les agriculteurs et les conseillers à suivre les rendements, estimer une prochaine récolte et choisir un conseil pratique pour la saison.
 
-Le dépôt contient également une interface Streamlit simplifiée, déployable gratuitement sur [Streamlit Community Cloud](https://share.streamlit.io/). Elle se trouve dans `streamlit_space/app.py`.
+Le dépôt contient également une interface Streamlit simplifiée, déployable gratuitement sur [Streamlit Community Cloud](https://share.streamlit.io/). Elle se trouve dans `streamlit_space/app.py`. Ses modèles sont publiés dans le dépôt public Hugging Face [Ephrem-dev01/agripredict-modeles](https://huggingface.co/Ephrem-dev01/agripredict-modeles).
 
 ## Démarrage local
 
@@ -103,6 +103,12 @@ python scripts/publier_space.py --repo-id Ephrem-dev01/agripredict
 
 Le script crée un Space public, crée le secret `DJANGO_SECRET_KEY` s’il n’existe pas, puis envoie les fichiers du projet. Hugging Face construit et démarre ensuite le conteneur Django/Gunicorn.
 
+L’hébergement public des fichiers modèles est indépendant des Spaces Docker : les poids sont publiés dans le dépôt Model ci-dessus. Pour les republier après réentraînement :
+
+```bash
+python scripts/publier_modeles_hf.py --repo-id Ephrem-dev01/agripredict-modeles
+```
+
 ## Déploiement gratuit de Streamlit
 
 La version Streamlit peut être publiée depuis le dépôt GitHub sans abonnement Hugging Face :
@@ -111,7 +117,7 @@ La version Streamlit peut être publiée depuis le dépôt GitHub sans abonnemen
 2. Choisir **Create app**, puis le dépôt `ephremkadja01-coder/AgriPredict-AI` et la branche `main`.
 3. Indiquer `streamlit_space/app.py` comme fichier principal, puis lancer le déploiement.
 
-Community Cloud installe les dépendances de `streamlit_space/requirements.txt`. Les données et modèles sont déjà dans le dépôt. Les modifications poussées sur `main` sont ensuite déployées automatiquement. Les instructions détaillées sont dans [`streamlit_space/README.md`](streamlit_space/README.md).
+Community Cloud installe les dépendances de `streamlit_space/requirements.txt`. Les données restent dans le dépôt GitHub et l’application télécharge les modèles du dépôt Hugging Face public. Les modifications poussées sur `main` sont ensuite déployées automatiquement. Les instructions détaillées sont dans [`streamlit_space/README.md`](streamlit_space/README.md).
 
 ## Dépendances principales
 

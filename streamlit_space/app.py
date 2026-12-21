@@ -6,11 +6,13 @@ from pathlib import Path
 import joblib
 import pandas as pd
 import streamlit as st
+from huggingface_hub import hf_hub_download
 
 APP_DIR = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("AGRIPREDICT_ROOT", APP_DIR if (APP_DIR / "data").exists() else APP_DIR.parent))
 DATA = ROOT / "data"
 MODELS = ROOT / "models" / "modeles_cultures_v2"
+HF_MODEL_REPO = os.environ.get("AGRIPREDICT_MODEL_REPO", "Ephrem-dev01/agripredict-modeles")
 FEATURES = [
     "Year", "Precip_Moyenne_Region", "Temp_Moyenne_Annuelle_POWER",
     "Rayonnement_Solaire_Moyen", "GWETTOP", "T2M_MAX", "T2M_MIN",
@@ -53,7 +55,12 @@ def load_crosswalk():
 
 @st.cache_resource
 def model_for(code: int):
-    return joblib.load(MODELS / f"modele_culture_{code}.joblib")
+    filename = f"modeles_cultures_v2/modele_culture_{code}.joblib"
+    try:
+        model_path = hf_hub_download(repo_id=HF_MODEL_REPO, filename=filename, repo_type="model")
+    except Exception:
+        model_path = MODELS / f"modele_culture_{code}.joblib"
+    return joblib.load(model_path)
 
 
 def estimate(history):
